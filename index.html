@@ -193,15 +193,13 @@ nav.open{transform:none}nav a{padding:14px 0;font:600 20px Syne,sans-serif;borde
 .steps li{counter-increment:s;background:#fff;border-radius:20px;padding:26px;box-shadow:0 18px 40px -26px #27306166;font-size:18px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grad);font:800 19px Syne,sans-serif;margin-bottom:14px}
 .steps li:nth-child(2){transition-delay:.1s}.steps li:nth-child(3){transition-delay:.2s}
-.soc .b{background:var(--deep);color:#fff}.soc .b:hover{background:var(--pink)}.soc .note{margin-bottom:22px;opacity:.85}
+.soc .b{background:var(--deep);color:#fff;margin-top:26px}.soc .big{min-height:60px;padding:16px 36px;font-size:18px}.soc .b:hover{background:var(--pink)}.soc .note{margin-bottom:22px;opacity:.85}
 @media(max-width:760px){.soc .top2,.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="soc" id="socios"><div class="w">
 <div class="top2"><h2 class="rv">Hazte socio o socia</h2>
-<p class="rv">Puede asociarse cualquier persona mayor de edad que comparta nuestros fines, y también empresas y entidades. Ser socio no obliga a pagar ninguna cuota: las aportaciones, puntuales o periódicas, son siempre voluntarias y se destinan a los proyectos.</p></div>
-<ol class="steps"><li class="rv">Envíanos tu solicitud por correo.</li><li class="rv">La Junta Directiva la revisa en su siguiente reunión.</li><li class="rv">Te confirmamos el alta.</li></ol>
-<p class="note">Pronto podrás hacer aquí tu aportación voluntaria.</p>
-<button class="b" type="button" data-m="soc">Solicitar el alta</button>
+<div class="rv"><p>Súmate a Saludarios y apoya nuestros proyectos con una aportación mensual voluntaria.</p>
+<button class="b big" type="button" id="abrirSocio">Hazte socio</button></div></div>
 </div></section>
 </main>
 
@@ -216,7 +214,7 @@ nav.open{transform:none}nav a{padding:14px 0;font:600 20px Syne,sans-serif;borde
 <div class="leg"><p>Saludarios · NIF G10906816 · Castellón</p>
 <details><summary>Aviso legal y privacidad</summary>
 <p>El titular de esta web es la asociación Saludarios, con NIF G10906816, inscrita en el Registro Nacional de Asociaciones, Sección 1.ª, con el número nacional 622741. Puedes contactar en saludarios2021@gmail.com o en el 685 179 553.</p>
-<p>Esta web no usa cookies propias ni herramientas de analítica, y no tiene formularios. Si nos escribes o nos llamas, usaremos tus datos solo para atenderte y, si pides hacerte socio, para tramitar tu solicitud y gestionar tu alta. Puedes pedirnos por correo acceder a ellos, corregirlos o borrarlos, y reclamar ante la Agencia Española de Protección de Datos.</p>
+<p>Esta web no usa cookies propias ni herramientas de analítica. El formulario para hacerse socio no guarda ni envía datos a ningún servidor: prepara un mensaje que tú mismo nos envías por correo o WhatsApp. Si nos escribes o nos llamas, usaremos tus datos solo para atenderte y, si pides hacerte socio, para tramitar tu solicitud y gestionar tu alta. Puedes pedirnos por correo acceder a ellos, corregirlos o borrarlos, y reclamar ante la Agencia Española de Protección de Datos.</p>
 <p>El proveedor que aloja la web puede registrar datos técnicos de la visita, como la dirección IP, por seguridad.</p></details></div>
 </div></footer>
 <script>
@@ -244,6 +242,59 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opa
 .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#2730611a;color:var(--deep);font-size:24px;cursor:pointer}
 .ok{min-height:22px;margin-top:10px;font-size:15px;color:#1d7a46}
 </style>
+<style>
+#fs{width:min(94vw,560px)}#fs form{padding:30px 26px 26px}#fs h3{font-size:28px;margin:0 44px 6px 0}#fs .sub{font-size:16px;margin-bottom:20px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.fg .full{grid-column:1/-1}
+#fs label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+#fs input[type=text],#fs input[type=email],#fs input[type=tel]{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #27306133;background:#fff;color:var(--deep);font:16px Questrial,sans-serif}
+#fs input:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px #e44f9833}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font:700 18px Syne,sans-serif;margin-bottom:4px}.hint{font-size:14px;opacity:.75;margin-bottom:12px}
+.am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.am .no{grid-column:1/-1}
+.am label{margin:0!important;cursor:pointer}.am input{position:absolute;opacity:0}
+.am span{display:grid;place-items:center;min-height:64px;border-radius:16px;border:2px solid #27306126;background:#fff;font:800 22px Syne,sans-serif;transition:all .2s;text-align:center}
+.am span small{display:block;font:400 13px Questrial,sans-serif;opacity:.75}.am .no span{min-height:48px;font:600 16px Syne,sans-serif}
+.am input:checked+span{background:var(--grad);border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 20px -10px #e44f98}
+.am input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.ck{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;font-size:15px!important;margin-top:14px}.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#e44f98}
+#fs .b{width:100%;justify-content:center;margin-top:22px;background:var(--deep);color:#fff;border:0;cursor:pointer;font-size:17px}
+.err{color:#b3124e;font-size:14px;min-height:20px;margin-top:10px}
+@media(max-width:480px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="fs" aria-labelledby="fst"><form id="fform" novalidate><button class="x" type="button" aria-label="Cerrar">×</button>
+<h3 id="fst">Hazte socio o socia</h3><p class="sub">Rellena tus datos y elige tu aportación.</p>
+<div class="fg">
+<div><label for="fn">Nombre</label><input type="text" id="fn" name="nombre" autocomplete="given-name" required></div>
+<div><label for="fa">Apellidos</label><input type="text" id="fa" name="apellidos" autocomplete="family-name" required></div>
+<div><label for="fd">DNI o NIE</label><input type="text" id="fd" name="dni" required></div>
+<div><label for="ft">Teléfono</label><input type="tel" id="ft" name="telefono" autocomplete="tel" required></div>
+<div class="full"><label for="fe">Correo electrónico</label><input type="email" id="fe" name="correo" autocomplete="email" required></div>
+</div>
+<fieldset><legend>Aportación mensual</legend><p class="hint">Es voluntaria y puedes cambiarla o cancelarla cuando quieras.</p>
+<div class="am">
+<label><input type="radio" name="ap" id="ap5" value="5 € al mes"><span>5 €<small>al mes</small></span></label>
+<label><input type="radio" name="ap" id="ap10" value="10 € al mes" checked><span>10 €<small>al mes</small></span></label>
+<label><input type="radio" name="ap" id="ap15" value="15 € al mes"><span>15 €<small>al mes</small></span></label>
+<label class="no"><input type="radio" name="ap" id="ap0" value="Sin aportación por ahora"><span>Prefiero no aportar por ahora</span></label>
+</div></fieldset>
+<label class="ck"><input type="checkbox" id="c1" required>Soy mayor de edad y comparto los fines de Saludarios.</label>
+<label class="ck"><input type="checkbox" id="c2" required>Acepto que Saludarios use estos datos para gestionar mi alta, según el aviso legal y de privacidad.</label>
+<p class="err" id="ferr" role="alert"></p>
+<button class="b" type="submit">Enviar solicitud</button>
+</form></dialog>
+<script>
+{
+const fs=document.getElementById('fs'),f=document.getElementById('fform'),v=i=>document.getElementById(i).value.trim();
+document.getElementById('abrirSocio').onclick=()=>{document.getElementById('ferr').textContent='';fs.showModal()};
+fs.querySelector('.x').onclick=()=>fs.close();fs.addEventListener('click',e=>{if(e.target===fs)fs.close()});
+f.addEventListener('submit',e=>{e.preventDefault();
+ const miss=[...f.querySelectorAll('[required]')].find(x=>x.type==='checkbox'?!x.checked:!x.value.trim());
+ if(miss){document.getElementById('ferr').textContent='Completa todos los campos y marca las dos casillas.';miss.focus();return}
+ if(!/^\S+@\S+\.\S+$/.test(v('fe'))){document.getElementById('ferr').textContent='Revisa el correo electrónico.';document.getElementById('fe').focus();return}
+ const ap=f.querySelector('[name=ap]:checked').value;
+ const body='Hola:\n\nQuiero hacerme socio/a de Saludarios.\n\nNombre: '+v('fn')+' '+v('fa')+'\nDNI/NIE: '+v('fd')+'\nTeléfono: '+v('ft')+'\nCorreo: '+v('fe')+'\nAportación mensual voluntaria: '+ap+'\n\nSoy mayor de edad, comparto los fines de la asociación y acepto el uso de mis datos para gestionar mi alta.';
+ fs.close();window.abrirEnvio('Envía tu solicitud','Solicitud para hacerme socio',body,'Tu solicitud está lista. Elige cómo enviárnosla.');});
+}
+</script>
 <dialog id="dlg" aria-labelledby="dt"><div class="dl"><button class="x" type="button" aria-label="Cerrar">×</button>
 <h3 id="dt">Escríbenos</h3><p id="dd">Elige cómo quieres contactar. El mensaje ya va redactado; solo tienes que completarlo.</p>
 <div class="op">
@@ -259,11 +310,11 @@ par:['Únete a nuestra misión','Quiero participar en Saludarios','Hola:\n\nMe g
 soc:['Solicitar el alta como socio','Solicitud para hacerme socio','Hola:\n\nQuiero asociarme a Saludarios.\n\nNombre y apellidos: \nTeléfono: \n\nSoy mayor de edad y comparto los fines de la asociación.'],
 gen:['Escríbenos','Contacto desde la web','Hola:\n\n']};
 const d=document.getElementById('dlg'),$=i=>document.getElementById(i),q=encodeURIComponent;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!d.showModal)return;e.preventDefault();
-const[h,s,m]=M[b.dataset.m];$('dt').textContent=h;$('ok').textContent='';
+const open=(h,s,m,txt)=>{$('dt').textContent=h;$('dd').textContent=txt||'Elige cómo quieres contactar. El mensaje ya va redactado; solo tienes que completarlo.';$('ok').textContent='';
 $('ow').href='https://wa.me/34685179553?text='+q(s+'\n\n'+m);
 $('og').href='https://mail.google.com/mail/?view=cm&fs=1&to='+E+'&su='+q(s)+'&body='+q(m);
-$('om').href='mailto:'+E+'?subject='+q(s)+'&body='+q(m);d.showModal()});
+$('om').href='mailto:'+E+'?subject='+q(s)+'&body='+q(m);d.showModal()};window.abrirEnvio=open;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!d.showModal)return;e.preventDefault();const[h,s,m]=M[b.dataset.m];open(h,s,m)});
 d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
 $('oc').onclick=async()=>{try{await navigator.clipboard.writeText(E);$('ok').textContent='Dirección copiada. Pégala en tu correo.'}catch(_){$('ok').textContent='Copia esta dirección: '+E}};
 }
